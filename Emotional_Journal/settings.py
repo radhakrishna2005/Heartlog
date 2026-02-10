@@ -12,6 +12,12 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,7 +31,7 @@ SECRET_KEY = 'django-insecure-$xlp&1i_p3w9i-@tf=1uvj=$s5p9@h!=5%r1db_fqany*e=cw-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -39,7 +45,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "journal.apps.JournalConfig",
     "users.apps.UsersConfig",
-    "accounts.apps.AccountsConfig"
+    "accounts.apps.AccountsConfig",
+    "dashboard.apps.DashboardConfig",
+    "timeline.apps.TimelineConfig",
 ]
 
 MIDDLEWARE = [
@@ -120,7 +128,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [
-      "demo_static",
+      BASE_DIR/"demo_static",
 ]
 
 #media files
@@ -130,3 +138,12 @@ MEDIA_ROOT= BASE_DIR /'media' #folder
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "timeline:dashboard"
+LOGOUT_REDIRECT_URL = "/"
+
+
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+

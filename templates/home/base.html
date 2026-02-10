@@ -43,7 +43,7 @@
         header {
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
-            padding: 1rem 0;
+            padding: 0.5rem 0;
             position: fixed;
             top: 0;
             width: 100%;
@@ -54,10 +54,13 @@
 
         nav {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
-            height: 60px;
-            gap: 20px;
+            height: 70px;
+            gap: 30px;
+            padding: 0 40px;
+            max-width: 100%;
+            width: 100%;
         }
 
         .nav-left {
@@ -76,12 +79,13 @@
         .navbar-brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             text-decoration: none;
             color: white;
             font-size: 1.8rem;
             font-weight: bold;
             flex-shrink: 0;
+            margin-right: auto;
         }
 
         .logo {
@@ -105,7 +109,7 @@
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 1.5rem;
+            gap: 2.5rem;
             align-items: center;
             margin: 0;
         }
@@ -186,6 +190,7 @@
             font-size: 1.5rem;
             cursor: pointer;
             padding: 0.5rem;
+            margin-left: auto;
         }
 
         /* Hero Section */
@@ -210,6 +215,7 @@
         @media (max-width: 768px) {
             nav {
                 position: relative;
+                gap: 20px;
             }
 
             .mobile-menu-toggle {
@@ -222,10 +228,10 @@
 
             .nav-links {
                 position: fixed;
-                top: 80px;
+                top: 95px;
                 left: -100%;
                 width: 100%;
-                height: calc(100vh - 80px);
+                height: calc(100vh - 90px);
                 background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
                 flex-direction: column;
                 justify-content: flex-start;
@@ -301,47 +307,45 @@
 
 <body>
     <!--navbar - FIXED-->
-    <header>
-    <nav class="container">
-            <a href="/" class="navbar-brand">
-                <img src="{% static 'img/logo.png' %}" alt="Heartlog logo" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover;">
-                HeartLog
-            </a>
-            
+    {% load static %}
 
-            <div class="nav-group nav-left">
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="{% url 'guided_journaling' %}"><i class="fas fa-edit"></i> Guided Journaling</a></li>
-                    <li><a href="{% url 'your_diary' %}"><i class="fas fa-robot"></i> Your Diary & AI</a></li>
-                    <li><a href="{% url 'wellness' %}"><i class="fas fa-list"></i>Wellness Tasks</a></li>
-                    <li><a href="#"><i class="fas fa-chart-line"></i> Timeline</a></li>
-                    <li><a href="#" class="streaks-btn">🔥 Streaks</a></li>
-                </ul>
-                {% if user.is_authenticated %}
-                <div class="auth-buttons">
-                    <a href="{% url 'dashboard' %}" class="cta-button">Dashboard</a>
-                    <a href="{% url 'logout' %}" class="cta-button">Logout</a>
-                    <button class="mobile-menu-toggle" id="mobileToggle">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
-                {% else %}
+<header>
+<nav>
 
-                <div class="auth-buttons">
-                    <a href="{% url 'login' %}" class="cta-button">Login</a>
-                    <a href="{% url 'register' %}" class="cta-button">Register</a>
-                    <button class="mobile-menu-toggle" id="mobileToggle">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
-                {% endif %}
-                <button class="mobile-menu-toggle" id="mobileToggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        
-        </nav>
-    </header>
+    <a href="/" class="navbar-brand">
+        <img src="{% static 'img/logo.png' %}"
+             style="width:50px;height:50px;border-radius:50%;">
+        HeartLog
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="{% url 'guided_journaling' %}">Guided Journaling</a></li>
+        <li><a href="{% url 'your_diary' %}">Your Diary & AI</a></li>
+        <li><a href="{% url 'timeline:timeline' %}">Timeline</a></li>
+
+        {% if user.is_authenticated %}
+
+            <li><a href="{% url 'timeline:dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'timeline:write' %}">Write</a></li>
+            <li><a href="{% url 'accounts:logout' %}">Logout</a></li>
+
+        {% else %}
+
+            <li><a href="{% url 'accounts:login' %}">Login</a></li>
+            <li><a href="{% url 'accounts:register' %}">Register</a></li>
+
+        {% endif %}
+    </ul>
+
+    <!-- MOBILE BUTTON -->
+    <button class="mobile-menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+</nav>
+</header>
+
     {% block body %}
     {% endblock %}
 
